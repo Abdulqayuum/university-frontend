@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+/* University Management System Design Tokens */
+
+@layer base {
+  :root {
+    /* Navy blue primary — institutional trust */
+    --primary: 215 65% 18%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 215 55% 28%;
+    --primary-muted: 215 40% 92%;
+
+    /* Gold accent — prestige */
+    --accent: 43 89% 50%;
+    --accent-foreground: 215 65% 10%;
+    --accent-muted: 43 70% 92%;
+
+    /* Surfaces */
+    --background: 210 20% 98%;
+    --foreground: 215 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 30% 12%;
+
+    /* Sidebar */
+    --sidebar-bg: 215 65% 13%;
+    --sidebar-bg-hover: 215 60% 20%;
+    --sidebar-bg-active: 215 55% 25%;
+    --sidebar-text: 215 30% 75%;
+    --sidebar-text-active: 0 0% 100%;
+    --sidebar-border: 215 50% 18%;
+    --sidebar-accent: 43 89% 50%;
+
+    /* Secondary */
+    --secondary: 215 20% 94%;
+    --secondary-foreground: 215 30% 20%;
+
+    --muted: 215 15% 94%;
+    --muted-foreground: 215 15% 50%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Status colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --success-muted: 142 50% 92%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 50% 15%;
+    --warning-muted: 38 80% 92%;
+
+    --error: 0 72% 51%;
+    --error-foreground: 0 0% 100%;
+    --error-muted: 0 72% 93%;
+
+    --info: 200 80% 45%;
+    --info-foreground: 0 0% 100%;
+    --info-muted: 200 60% 92%;
+
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 215 65% 40%;
+
+    --radius: 0.5rem;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px 0 hsl(215 30% 12% / 0.08), 0 1px 2px -1px hsl(215 30% 12% / 0.08);
+    --shadow-md: 0 4px 6px -1px hsl(215 30% 12% / 0.1), 0 2px 4px -2px hsl(215 30% 12% / 0.08);
+    --shadow-lg: 0 10px 15px -3px hsl(215 30% 12% / 0.1), 0 4px 6px -4px hsl(215 30% 12% / 0.06);
+    --shadow-sidebar: 4px 0 12px 0 hsl(215 65% 5% / 0.3);
+
+    /* Gradients */
+    --gradient-sidebar: linear-gradient(180deg, hsl(215 65% 13%) 0%, hsl(215 70% 10%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(215 65% 28%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(43 89% 50%) 0%, hsl(38 85% 45%) 100%);
+    --gradient-card-header: linear-gradient(135deg, hsl(215 65% 18%) 0%, hsl(215 55% 25%) 100%);
+
+    /* Sidebar shadcn compat */
+    --sidebar-background: 215 65% 13%;
+    --sidebar-foreground: 215 30% 75%;
+    --sidebar-primary: 43 89% 50%;
+    --sidebar-primary-foreground: 215 65% 10%;
+    --sidebar-accent: 215 60% 20%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 50% 18%;
+    --sidebar-ring: 43 89% 50%;
+  }
+
+  .dark {
+    --background: 215 35% 8%;
+    --foreground: 210 20% 95%;
+    --card: 215 30% 11%;
+    --card-foreground: 210 20% 95%;
+    --popover: 215 30% 11%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 215 60% 55%;
+    --primary-foreground: 215 65% 10%;
+    --primary-muted: 215 40% 18%;
+    --primary-light: 215 55% 50%;
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 215 25% 16%;
+    --muted-foreground: 215 15% 60%;
+    --accent: 43 89% 55%;
+    --accent-foreground: 215 65% 10%;
+    --accent-muted: 43 50% 20%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 210 20% 95%;
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 215 60% 55%;
+
+    /* Status colors — dark */
+    --success: 142 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-muted: 142 40% 14%;
+
+    --warning: 38 85% 55%;
+    --warning-foreground: 38 50% 10%;
+    --warning-muted: 38 60% 16%;
+
+    --error: 0 65% 55%;
+    --error-foreground: 0 0% 100%;
+    --error-muted: 0 55% 16%;
+
+    --info: 200 70% 50%;
+    --info-foreground: 0 0% 100%;
+    --info-muted: 200 50% 16%;
+
+    /* Sidebar — stays dark navy in both modes */
+    --sidebar-background: 215 65% 10%;
+    --sidebar-foreground: 215 30% 75%;
+    --sidebar-primary: 43 89% 50%;
+    --sidebar-primary-foreground: 215 65% 10%;
+    --sidebar-accent: 215 60% 17%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 50% 16%;
+    --sidebar-ring: 43 89% 50%;
+
+    /* Shadows — dark */
+    --shadow-sm: 0 1px 3px 0 hsl(215 50% 3% / 0.4), 0 1px 2px -1px hsl(215 50% 3% / 0.3);
+    --shadow-md: 0 4px 6px -1px hsl(215 50% 3% / 0.5), 0 2px 4px -2px hsl(215 50% 3% / 0.4);
+    --shadow-lg: 0 10px 15px -3px hsl(215 50% 3% / 0.5), 0 4px 6px -4px hsl(215 50% 3% / 0.3);
+
+    /* Gradients — dark */
+    --gradient-primary: linear-gradient(135deg, hsl(215 60% 45%) 0%, hsl(215 60% 60%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .shadow-sidebar {
+    box-shadow: var(--shadow-sidebar);
+  }
+
+  .gradient-sidebar {
+    background: var(--gradient-sidebar);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 2px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+
+  /* iOS safe-area support for bottom nav */
+  .safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
